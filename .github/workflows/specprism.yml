@@ -1,0 +1,15 @@
+# .github/workflows/specprism.yml
+name: specprism
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write          # to comment; not granted to PRs from forks
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: yamaceay/specprism@master

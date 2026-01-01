@@ -1,0 +1,7 @@
+# specprism project: what to extract and what is known about it.
+version: 1
+sources:
+  - namespace: api
+    extractor: openapi
+    path: openapi.yaml
+knowhow: knowhow/          # *.knowhow.yaml files explaining intended changes
