@@ -16,6 +16,6 @@ The open pull requests show the loop:
 
 On each, the bot's comment is kept up to date in place.
 
-The workflow uses `yamaceay/specprism@master`, which installs the latest
+The workflow uses `yamaceay/specprism@main`, which installs the latest
 specprism release. In your own repository, pin a release tag instead (see the
-[CI docs](https://github.com/yamaceay/specprism/blob/master/docs/ci.md)).
+[CI docs](https://github.com/yamaceay/specprism/blob/main/docs/ci.md)).
