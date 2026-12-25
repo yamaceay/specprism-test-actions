@@ -1,7 +1,7 @@
 openapi: "3.0.3"
 info:
   title: Catalog API
-  version: "1.0.0"
+  version: "2.0.0"
 servers:
   - url: /v1
 components:
@@ -14,10 +14,11 @@ components:
           type: number
           description: Time since the last change.
 
-    # --- Used for: note annotation ---
+
+    # --- note: Pricing gained a third variant (discount) ---
     Pricing:
       description: >
-        Either a fixed price or a min/max range.
+        Either a fixed price, a min/max range, or a discounted price.
       oneOf:
         - type: object
           required: [fixed]
@@ -31,15 +32,26 @@ components:
               type: number
             range_max:
               type: number
+        - type: object
+          required: [original, discount_pct]
+          properties:
+            original:
+              type: number
+            discount_pct:
+              type: number
+              minimum: 0
+              maximum: 100
 
-    # --- Used for: known_change annotation ---
+    # --- known_change: two new enum values added ---
     Category:
       description: Product category.
       enum:
-        - electronics
         - books
+        - clothing
+        - electronics
+        - sports
 
-    # --- Used for: equivalence annotation ---
+    # --- equivalence: status renamed to availability ---
     Product:
       type: object
       required: [id, name, price]
@@ -50,16 +62,20 @@ components:
           type: string
         price:
           $ref: "#/components/schemas/Pricing"
-        status:
+        availability:
           type: string
-          description: Availability status. Renamed to availability in v2.
+          description: Availability status (renamed from status in v1).
 
-    # --- Used for: suppress annotation ---
+    # --- suppress: internal debug fields added; irrelevant to public contract ---
     DebugTrace:
       type: object
       description: Internal debug payload. Not part of the public contract.
       properties:
         request_id:
+          type: string
+        timing_ms:
+          type: integer
+        trace_flags:
           type: string
 
 paths:

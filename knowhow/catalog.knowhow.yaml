@@ -1,0 +1,32 @@
+version: 3
+entries:
+  - id: pricing-strategies
+    kind: note
+    match: "api:schemas/Pricing"
+    text: >
+      oneOf pricing strategy: fixed, range (min/max) or discounted
+      (original + discount_pct). SDK: Price = Fixed | Range | Discounted.
+
+  - id: pricing-discount
+    kind: known_change
+    match: "api:schemas/Pricing/oneOf"
+    ops: [added]
+    reason: New discounted pricing variant.
+
+  - id: category-values
+    kind: known_change
+    match: "api:schemas/Category"
+    ops: [modified]
+    versions: {from: "1.0.0", to: "2.0.0"}
+    reason: Two new categories, clothing and sports, for the expanded catalog.
+
+  - id: product-status-renamed
+    kind: equivalence
+    a: "api:schemas/Product/properties/status"
+    b: "api:schemas/Product/properties/availability"
+    reason: status renamed to availability; same semantics, clearer name.
+
+  - id: debug-trace
+    kind: suppress
+    match: "api:schemas/DebugTrace"
+    reason: Internal debug payload, not part of the public contract.
