@@ -11,7 +11,7 @@ components:
       type: object
       properties:
         seconds:
-          type: number
+          type: integer
           description: Time since the last change.
 
     # --- Used for: note annotation ---

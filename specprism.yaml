@@ -4,4 +4,7 @@ sources:
   - namespace: api
     extractor: openapi
     path: openapi.yaml
+    usage:                 # data no operation shows: CatalogEvent is pushed to clients
+      - match: "api:schemas/CatalogEvent"
+        used_in: [output]
 knowhow: knowhow/          # *.knowhow.yaml files explaining intended changes
